@@ -3,8 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Balogun Oladimeji Azeez | XyzTech — Full-Stack Developer &amp; Creative Director</title>
-    <meta name="description" content="Official portfolio of Balogun Oladimeji Azeez (XyzTech). Full-Stack Web Developer, WhatsApp Bot Architect, Device Specialist, and Creator of XyzComics Universe.">
+    <title>Balogun Oladimeji Azeez | XyzTech: Full-Stack Developer &amp; Creative Director</title>
+    <meta name="description" content="Official portfolio of Balogun Oladimeji Azeez (XyzTech) Full-Stack Web Developer, WhatsApp Bot Architect, Device Specialist, and Creator of XyzComics Universe. Based in Ibadan, Nigeria.">
+    <meta name="theme-color" content="#0F172A">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Balogun Oladimeji Azeez | XyzTech">
+    <meta property="og:description" content="Full-stack developer, WhatsApp bot builder and creator of the XyzComics Universe.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230F172A'/%3E%3Ctext x='50' y='68' font-size='58' font-weight='900' text-anchor='middle' fill='white' font-family='Arial'%3EX%3C/text%3E%3C/svg%3E">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"Balogun Oladimeji Azeez","alternateName":"XyzTech","jobTitle":"Full-Stack Web Developer","url":"https://xyztech-v2.vercel.app","sameAs":["https://github.com/xyztech-dev"],"address":{"@type":"PostalAddress","addressLocality":"Ibadan","addressRegion":"Oyo State","addressCountry":"NG"}}
+    </script>
 
     <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +20,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js" crossorigin="anonymous"></script>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -65,9 +73,8 @@
     </script>
 
     <style>
-        /* Base & Custom Scrollbar */
         html {
-            scroll-behavior: auto; /* Handled via custom inertial JS easing */
+            scroll-behavior: auto;
         }
 
         body {
@@ -91,22 +98,19 @@
             background: #E11D48;
         }
 
-        /* Subtle Architectural Light Grid */
         .bg-light-grid {
             background-size: 36px 36px;
-            background-image: 
+            background-image:
                 linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
         }
 
-        /* Frosted White Navbar */
         .nav-frosted {
             background: rgba(255, 255, 255, 0.86);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
         }
 
-        /* Crisp Elevated Card with Crimson Hover Glow */
         .xyz-card {
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
@@ -118,7 +122,6 @@
             box-shadow: 0 20px 35px -12px rgba(225, 29, 72, 0.14), 0 8px 16px -6px rgba(15, 23, 42, 0.06);
         }
 
-        /* Staggered Scroll Reveal Animations */
         .reveal {
             opacity: 0;
             transform: translateY(28px);
@@ -129,7 +132,6 @@
             transform: translateY(0);
         }
 
-        /* Staggered Heading Word Animation */
         .word-reveal {
             display: inline-block;
             opacity: 0;
@@ -141,17 +143,14 @@
             transform: translateY(0);
         }
 
-        /* Pause Marquee on Hover */
         .marquee-wrapper:hover .animate-marquee {
             animation-play-state: paused;
         }
 
-        /* Project Card Filter State */
         .project-item.hidden-card {
             display: none;
         }
 
-        /* Accordion Smooth Transition */
         .accordion-content {
             display: grid;
             grid-template-rows: 0fr;
@@ -167,7 +166,6 @@
             transform: rotate(180deg);
         }
 
-        /* Modal Backdrop & Entrance */
         #project-modal {
             opacity: 0;
             pointer-events: none;
@@ -184,6 +182,11 @@
         #project-modal.open .modal-panel {
             transform: scale(1) translateY(0);
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal, .word-reveal { opacity: 1; transform: none; transition: none; }
+            .animate-marquee, .animate-float-slow, .animate-blink { animation: none !important; }
+        }
     </style>
 </head>
 <body class="bg-light-grid selection:bg-crimson-600 selection:text-white">
@@ -197,7 +200,6 @@
     <header class="sticky top-0 z-50 nav-frosted border-b border-slate-200/80">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-20">
-                <!-- Brand Logo -->
                 <a href="#top" class="smooth-anchor flex items-center gap-2.5 group">
                     <div class="w-9 h-9 rounded-xl bg-charcoal-900 group-hover:bg-crimson-600 flex items-center justify-center text-white font-black text-lg transition-colors shadow-sm">
                         X
@@ -207,7 +209,6 @@
                     </span>
                 </a>
 
-                <!-- Desktop Navigation with Active Section Tracking -->
                 <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600" id="desktop-nav">
                     <a href="#about" data-section="about" class="smooth-anchor nav-link hover:text-crimson-600 transition-colors py-1 border-b-2 border-transparent">About</a>
                     <a href="#journey" data-section="journey" class="smooth-anchor nav-link hover:text-crimson-600 transition-colors py-1 border-b-2 border-transparent">Journey &amp; Year 1</a>
@@ -216,9 +217,8 @@
                     <a href="#contact" data-section="contact" class="smooth-anchor nav-link hover:text-crimson-600 transition-colors py-1 border-b-2 border-transparent">Estimator &amp; Contact</a>
                 </nav>
 
-                <!-- CTA & Mobile Menu Toggle -->
                 <div class="flex items-center gap-2.5">
-                    <a href="https://wa.me/2348161199331?text=Hello%20Balogun%20(XyzTech)!%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect." 
+                    <a href="https://wa.me/2348161199331?text=Hello%20Balogun%20(XyzTech)!%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect."
                        target="_blank" rel="noopener noreferrer"
                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-semibold text-xs sm:text-sm transition-all shadow-md shadow-crimson-600/20 hover:shadow-crimson-600/35 active:scale-95">
                         <i class="fa-brands fa-whatsapp text-base"></i>
@@ -226,31 +226,29 @@
                     </a>
 
                     <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-alabaster text-charcoal-900 hover:text-crimson-600 border border-slate-200">
-                        <i class="fa-solid fa-bars text-lg" id="menu-icon"></i>
+                        <span id="menu-icon-open"><i class="fa-solid fa-bars text-lg"></i></span><span id="menu-icon-close" class="hidden"><i class="fa-solid fa-xmark text-lg"></i></span>
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Mobile Dropdown Drawer -->
         <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
             <a href="#about" class="smooth-anchor mobile-link block px-4 py-3 rounded-xl text-charcoal-900 hover:bg-crimson-50 hover:text-crimson-600 font-semibold">About Me</a>
             <a href="#journey" class="smooth-anchor mobile-link block px-4 py-3 rounded-xl text-charcoal-900 hover:bg-crimson-50 hover:text-crimson-600 font-semibold">Journey &amp; Year 1</a>
             <a href="#works" class="smooth-anchor mobile-link block px-4 py-3 rounded-xl text-charcoal-900 hover:bg-crimson-50 hover:text-crimson-600 font-semibold">Featured Works</a>
             <a href="#divisions" class="smooth-anchor mobile-link block px-4 py-3 rounded-xl text-charcoal-900 hover:bg-crimson-50 hover:text-crimson-600 font-semibold">Divisions &amp; Studio</a>
+            <a href="#process" class="smooth-anchor mobile-link block px-4 py-3 rounded-xl text-charcoal-900 hover:bg-crimson-50 hover:text-crimson-600 font-semibold">How I Work</a>
             <a href="#contact" class="smooth-anchor mobile-link block px-4 py-3 rounded-xl text-charcoal-900 hover:bg-crimson-50 hover:text-crimson-600 font-semibold">Project Estimator &amp; Contact</a>
         </div>
     </header>
 
     <main id="top">
 
-        <!-- ==================== 2. HERO SECTION WITH TYPEWRITER & INTERACTIVE TERMINAL ==================== -->
+        <!-- ==================== 2. HERO ==================== -->
         <section class="pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Left Column: Identity, Typewriter & Actions -->
+
                 <div class="lg:col-span-7 space-y-6 reveal active">
-                    <!-- Availability Badge -->
                     <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-crimson-50 border border-crimson-200 text-xs sm:text-sm font-semibold text-crimson-700">
                         <span class="relative flex h-2.5 w-2.5">
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-crimson-500 opacity-75"></span>
@@ -259,7 +257,6 @@
                         Open for Full-Stack Builds, Bots &amp; Creative Projects
                     </div>
 
-                    <!-- Identity & Dynamic Typewriter -->
                     <div class="space-y-3">
                         <p class="font-mono text-xs sm:text-sm font-bold tracking-widest uppercase text-slate-500">
                             Balogun Oladimeji Azeez &bull; <span class="text-crimson-600">XyzTech</span>
@@ -269,7 +266,6 @@
                             Engineering Practical Systems &amp; Bold Digital Experiences.
                         </h1>
 
-                        <!-- Live Typewriter Role Rotator -->
                         <div class="pt-1 flex items-center gap-2 text-lg sm:text-2xl font-bold text-charcoal-800 min-h-[2.25rem]">
                             <span class="text-slate-400 font-mono text-base sm:text-xl">&gt;</span>
                             <span id="typewriter-text" class="text-crimson-600">Full-Stack Web Developer</span>
@@ -277,12 +273,12 @@
                         </div>
                     </div>
 
-                    <!-- Subtext -->
                     <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
-                        Operating out of Nigeria, I build resilient web applications, multi-device WhatsApp automation bots, and hardware/software device solutions—paired with original storytelling across the <strong class="text-charcoal-900">XyzComics Universe</strong>.
+                        Operating out of Nigeria, I build resilient web applications, multi-device WhatsApp automation bots, and hardware/software device solutions, paired with original storytelling across the <strong class="text-charcoal-900">XyzComics Universe</strong>.
                     </p>
 
-                    <!-- Action Buttons -->
+                    <p class="flex items-center gap-2 text-sm font-semibold text-slate-500"><i class="fa-solid fa-location-dot text-crimson-600"></i><span>Based in Ibadan, Oyo State, Nigeria</span></p>
+
                     <div class="pt-2 flex flex-wrap items-center gap-3.5">
                         <a href="#works" class="smooth-anchor inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-charcoal-900 hover:bg-crimson-600 text-white font-bold text-sm sm:text-base transition-all shadow-lg shadow-charcoal-900/15 hover:shadow-crimson-600/25 hover:-translate-y-0.5">
                             <span>Explore Featured Works</span>
@@ -300,7 +296,6 @@
                         </a>
                     </div>
 
-                    <!-- Animated Counter Stats -->
                     <div class="pt-6 grid grid-cols-3 gap-4 border-t border-slate-200 max-w-lg" id="stats-counter-section">
                         <div>
                             <p class="text-2xl sm:text-3xl font-black text-charcoal-900">
@@ -323,10 +318,8 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Interactive Command Terminal Simulator (Deep Charcoal Contrast) -->
                 <div class="lg:col-span-5 reveal">
                     <div class="rounded-2xl bg-charcoal-950 text-slate-200 p-5 sm:p-6 shadow-2xl shadow-charcoal-900/20 border border-charcoal-800 animate-float-slow">
-                        <!-- Terminal Top Bar -->
                         <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-charcoal-800">
                             <div class="flex items-center gap-2">
                                 <span class="w-3 h-3 rounded-full bg-crimson-600"></span>
@@ -336,30 +329,28 @@
                             <span class="font-mono text-xs text-slate-400">xyztech-cli v2.6</span>
                         </div>
 
-                        <!-- Interactive Command Output Screen -->
                         <div id="terminal-output" class="font-mono text-xs sm:text-sm space-y-2.5 h-56 overflow-y-auto pr-1">
                             <p class="text-slate-400">Welcome to <span class="text-white font-semibold">XyzTech Interactive Shell</span>. Click a command below or type one:</p>
                             <div>
                                 <p><span class="text-crimson-500 font-bold">xyz@dev:~$</span> <span class="text-white">whoami</span></p>
-                                <p class="text-slate-300 pl-3 mt-1">Balogun Oladimeji Azeez — Full-Stack Developer, Bot Architect &amp; Creator of XyzComics (Nigeria).</p>
+                                <p class="text-slate-300 pl-3 mt-1">Balogun Oladimeji Azeez: Full-Stack Developer, Bot Architect &amp; Creator of XyzComics (Ibadan, Nigeria).</p>
                             </div>
                         </div>
 
-                        <!-- Quick Clickable Preset Command Chips -->
                         <div class="mt-4 pt-3.5 border-t border-charcoal-800">
                             <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">Quick Commands:</p>
                             <div class="flex flex-wrap gap-1.5 mb-3">
                                 <button type="button" data-cmd="whoami" class="term-chip px-2.5 py-1 rounded-lg bg-charcoal-800 hover:bg-crimson-600 text-xs font-mono text-white transition-colors">whoami</button>
                                 <button type="button" data-cmd="projects" class="term-chip px-2.5 py-1 rounded-lg bg-charcoal-800 hover:bg-crimson-600 text-xs font-mono text-white transition-colors">projects</button>
                                 <button type="button" data-cmd="skills" class="term-chip px-2.5 py-1 rounded-lg bg-charcoal-800 hover:bg-crimson-600 text-xs font-mono text-white transition-colors">skills</button>
+                                <button type="button" data-cmd="services" class="term-chip px-2.5 py-1 rounded-lg bg-charcoal-800 hover:bg-crimson-600 text-xs font-mono text-white transition-colors">services</button>
                                 <button type="button" data-cmd="contact" class="term-chip px-2.5 py-1 rounded-lg bg-charcoal-800 hover:bg-crimson-600 text-xs font-mono text-white transition-colors">contact</button>
                                 <button type="button" data-cmd="clear" class="term-chip px-2.5 py-1 rounded-lg bg-charcoal-900 hover:bg-slate-700 text-xs font-mono text-slate-400 hover:text-white border border-charcoal-800 transition-colors">clear</button>
                             </div>
 
-                            <!-- Live Input Field -->
                             <form id="terminal-form" class="flex items-center gap-2 bg-charcoal-900 rounded-xl px-3 py-2 border border-charcoal-800 focus-within:border-crimson-500">
                                 <span class="font-mono text-xs text-crimson-500 font-bold">$</span>
-                                <input id="terminal-input" type="text" placeholder="Type command (e.g. skills, projects)..." autocomplete="off"
+                                <input id="terminal-input" type="text" placeholder="Type command (try help)..." autocomplete="off" aria-label="Terminal command"
                                        class="w-full bg-transparent text-xs font-mono text-white placeholder-slate-500 focus:outline-none">
                                 <button type="submit" class="text-xs font-mono text-crimson-400 hover:text-white font-semibold">Run</button>
                             </form>
@@ -370,7 +361,7 @@
             </div>
         </section>
 
-        <!-- ==================== KINETIC INFINITE MARQUEE TICKER ==================== -->
+        <!-- ==================== MARQUEE ==================== -->
         <div class="bg-charcoal-900 text-white py-3.5 border-y border-charcoal-800 overflow-hidden marquee-wrapper select-none">
             <div class="flex whitespace-nowrap animate-marquee font-mono text-xs sm:text-sm font-bold tracking-widest uppercase">
                 <div class="flex items-center gap-8 px-4">
@@ -379,18 +370,21 @@
                     <span>WUKONG-MD BOT</span><span class="text-crimson-500">&bull;</span>
                     <span>XYZSMSV PLATFORM</span><span class="text-crimson-500">&bull;</span>
                     <span>XYZCOMICS UNIVERSE</span><span class="text-crimson-500">&bull;</span>
+                    <span>ZIXONOTE APP</span><span class="text-crimson-500">&bull;</span>
+                    <span>XYZ TV</span><span class="text-crimson-500">&bull;</span>
                     <span>NODE.JS &amp; PYTHON</span><span class="text-crimson-500">&bull;</span>
                     <span>GEMINI AI APPS</span><span class="text-crimson-500">&bull;</span>
                     <span>HARDWARE &amp; DEVICE REPAIR</span><span class="text-crimson-500">&bull;</span>
                     <span>CREATIVE MEDIA LAB</span><span class="text-crimson-500">&bull;</span>
                 </div>
-                <!-- Seamless Duplicate Loop -->
                 <div class="flex items-center gap-8 px-4" aria-hidden="true">
                     <span>XYZTECH</span><span class="text-crimson-500">&bull;</span>
                     <span>FULL-STACK WEB DEV</span><span class="text-crimson-500">&bull;</span>
                     <span>WUKONG-MD BOT</span><span class="text-crimson-500">&bull;</span>
                     <span>XYZSMSV PLATFORM</span><span class="text-crimson-500">&bull;</span>
                     <span>XYZCOMICS UNIVERSE</span><span class="text-crimson-500">&bull;</span>
+                    <span>ZIXONOTE APP</span><span class="text-crimson-500">&bull;</span>
+                    <span>XYZ TV</span><span class="text-crimson-500">&bull;</span>
                     <span>NODE.JS &amp; PYTHON</span><span class="text-crimson-500">&bull;</span>
                     <span>GEMINI AI APPS</span><span class="text-crimson-500">&bull;</span>
                     <span>HARDWARE &amp; DEVICE REPAIR</span><span class="text-crimson-500">&bull;</span>
@@ -399,13 +393,12 @@
             </div>
         </div>
 
-        <!-- ==================== 3. MEDIUM WORDS ABOUT ME ==================== -->
+        <!-- ==================== 3. ABOUT ==================== -->
         <section id="about" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-alabaster border-b border-slate-200/80">
             <div class="max-w-6xl mx-auto">
                 <div class="xyz-card rounded-3xl p-7 sm:p-12 reveal">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                        
-                        <!-- Left Personal Narrative -->
+
                         <div class="lg:col-span-8 space-y-5">
                             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson-50 text-crimson-600 font-mono text-xs font-bold uppercase tracking-wider">
                                 <i class="fa-solid fa-user-check"></i>
@@ -425,15 +418,16 @@
                                     I’m <strong class="text-charcoal-900">Balogun Oladimeji Azeez</strong>, the founder and builder behind <strong class="text-crimson-600">XyzTech</strong>. My journey into technology grew out of hands-on curiosity: understanding how systems work from the physical circuit level up to live cloud servers. Whether diagnosing smartphone and laptop faults or writing clean full-stack code, I care deeply about building tools that actually solve problems.
                                 </p>
                                 <p>
-                                    Operating in Nigeria taught me how to engineer with speed, resilience, and adaptability—shipping lightweight, fast-loading platforms like <strong class="text-charcoal-900">XyzSmsv</strong> and 24/7 multi-device WhatsApp automation bots like <strong class="text-charcoal-900">Wukong-MD</strong> that perform reliably under real-world conditions.
+                                    Operating in Nigeria taught me how to engineer with speed, resilience, and adaptability, shipping lightweight, fast-loading platforms like <strong class="text-charcoal-900">XyzSmsv</strong> and 24/7 multi-device WhatsApp automation bots like <strong class="text-charcoal-900">Wukong-MD</strong> that perform reliably under real-world conditions.
                                 </p>
                                 <p>
-                                    Alongside engineering, I direct my creative energy into the <strong class="text-charcoal-900">XyzComics Universe</strong>, crafting original comic and manga continuity bibles, masked gaming video edits, and authentic Afrobeat/street-hop lyricism.
+                                    Alongside engineering, I direct my creative energy into the <strong class="text-charcoal-900">XyzComics Universe</strong>, crafting original comic and manga continuity bibles, masked gaming video edits, and authentic Afrobeat/street-hop lyricism.</p>
+                                <p>
+                                    From my base in Ibadan, XyzTech covers web development, design, and phone and laptop repairs and sales, while <strong class="text-charcoal-900">Xyz TV</strong> is the media side where my video and creative content lives. I also build mobile apps with React Native, like <strong class="text-charcoal-900">ZixoNote</strong>, and I am still learning and shipping something new every month.
                                 </p>
                             </div>
                         </div>
 
-                        <!-- Right Quick Profile Pillars -->
                         <div class="lg:col-span-4 space-y-3.5">
                             <div class="p-4 rounded-2xl bg-alabaster border border-slate-200 flex items-start gap-3.5">
                                 <div class="w-10 h-10 rounded-xl bg-crimson-600 text-white flex items-center justify-center shrink-0">
@@ -457,7 +451,7 @@
 
                             <div class="p-4 rounded-2xl bg-alabaster border border-slate-200 flex items-start gap-3.5">
                                 <div class="w-10 h-10 rounded-xl bg-crimson-600 text-white flex items-center justify-center shrink-0">
-                                    <i class="fa-solid fa-book-sparkles fa-pen-nib"></i>
+                                    <i class="fa-solid fa-pen-nib"></i>
                                 </div>
                                 <div>
                                     <h3 class="font-bold text-charcoal-900 text-sm">Creative IP Director</h3>
@@ -471,19 +465,70 @@
             </div>
         </section>
 
-        <!-- ==================== 4. PROFESSIONAL JOURNEY & INTERACTIVE YEAR 1 ACCORDION ==================== -->
+        <!-- ==================== TOOLBOX ==================== -->
+        <section id="stack" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="font-mono text-crimson-600 text-xs sm:text-sm font-bold uppercase tracking-wider">Toolbox</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-charcoal-900 mt-2">What I Build With</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-3">The tools behind the websites, apps and bots in my portfolio.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="xyz-card rounded-2xl p-6 reveal">
+                    <div class="w-11 h-11 rounded-xl bg-crimson-50 border border-crimson-200 text-crimson-600 flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h3 class="font-bold text-charcoal-900 text-lg mb-3">Frontend</h3>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="text-[11px] font-mono font-semibold text-charcoal-800 bg-alabaster border border-slate-200 px-2.5 py-0.5 rounded-md">HTML5</span>
+                        <span class="text-[11px] font-mono font-semibold text-charcoal-800 bg-alabaster border border-slate-200 px-2.5 py-0.5 rounded-md">CSS3</span>
+                        <span class="text-[11px] font-mono font-semibold text-charcoal-800 bg-alabaster border border-slate-200 px-2.5 py-0.5 rounded-md">JavaScript</span>
+                        <span class="text-[11px] font-mono font-semibold text-charcoal-800 bg-alabaster border border-slate-200 px-2.5 py-0.5 rounded-md">React</span>
+                        <span class="text-[11px] font-mono font-semibold text-charcoal-800 bg-alabaster border border-slate-200 px-2.5 py-0.5 rounded-md">Tailwind CSS</span>
+                    </div>
+                </div>
+                <div class="xyz-card rounded-2xl p-6 reveal">
+                    <div class="w-11 h-11 rounded-xl bg-charcoal-900 text-white flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <h3 class="font-bold text-charcoal-900 text-lg mb-3">Mobile</h3>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="text-[11px] font-mono font-semibold text-charcoal-800 bg-alabaster border border-slate-200 px-2.5 py-0.5 rounded-md">React Native</span>
+                        <span class="text-[11px] font-mono font-semibold text-charcoal-800 bg-alabaster border border-slate-200 px-2.5 py-0.5 rounded-md">Expo</span>
+                        <span class="text-[11px] font-mono font-semibold text-charcoal-800 bg-alabaster border border-slate-200 px-2.5 py-0.5 rounded-md">AsyncStorage</span>
+                    </div>
+                </div>
+                <div class="xyz-card rounded-2xl p-6 reveal">
+                    <div class="w-11 h-11 rounded-xl bg-crimson-50 border border-crimson-200 text-crimson-600 flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-server"></i></div>
+                    <h3 class="font-bold text-charcoal-900 text-lg mb-3">Backend &amp; Bots</h3>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="text-[11px] font-mono font-semibold text-charcoal-800 bg-alabaster border border-slate-200 px-2.5 py-0.5 rounded-md">Node.js</span>
+                        <span class="text-[11px] font-mono font-semibold text-charcoal-800 bg-alabaster border border-slate-200 px-2.5 py-0.5 rounded-md">Python</span>
+                        <span class="text-[11px] font-mono font-semibold text-charcoal-800 bg-alabaster border border-slate-200 px-2.5 py-0.5 rounded-md">Baileys MD</span>
+                        <span class="text-[11px] font-mono font-semibold text-charcoal-800 bg-alabaster border border-slate-200 px-2.5 py-0.5 rounded-md">Firebase</span>
+                        <span class="text-[11px] font-mono font-semibold text-charcoal-800 bg-alabaster border border-slate-200 px-2.5 py-0.5 rounded-md">Gemini API</span>
+                    </div>
+                </div>
+                <div class="xyz-card rounded-2xl p-6 reveal">
+                    <div class="w-11 h-11 rounded-xl bg-charcoal-900 text-white flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-cloud"></i></div>
+                    <h3 class="font-bold text-charcoal-900 text-lg mb-3">Deploy &amp; Tools</h3>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="text-[11px] font-mono font-semibold text-charcoal-800 bg-alabaster border border-slate-200 px-2.5 py-0.5 rounded-md">Git</span>
+                        <span class="text-[11px] font-mono font-semibold text-charcoal-800 bg-alabaster border border-slate-200 px-2.5 py-0.5 rounded-md">GitHub Pages</span>
+                        <span class="text-[11px] font-mono font-semibold text-charcoal-800 bg-alabaster border border-slate-200 px-2.5 py-0.5 rounded-md">Vercel</span>
+                        <span class="text-[11px] font-mono font-semibold text-charcoal-800 bg-alabaster border border-slate-200 px-2.5 py-0.5 rounded-md">Railway</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. JOURNEY & YEAR 1 ACCORDION ==================== -->
         <section id="journey" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
             <div class="text-center max-w-2xl mx-auto mb-14 reveal">
                 <span class="font-mono text-crimson-600 text-xs sm:text-sm font-bold uppercase tracking-wider">2026 Growth &amp; Milestones</span>
                 <h2 class="text-3xl sm:text-4xl font-black text-charcoal-900 mt-2">Professional Journey</h2>
                 <p class="text-slate-600 text-sm sm:text-base mt-3">
-                    How XyzTech progressed across 2026—from foundational hardware &amp; web skills to live full-stack platforms, automation bots, and interactive lore worlds.
+                    How XyzTech progressed across 2026, from foundational hardware &amp; web skills to live full-stack platforms, automation bots, and interactive lore worlds.
                 </p>
             </div>
 
-            <!-- 3-Phase Timeline Grid -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
-                <!-- Phase 01 -->
                 <div class="xyz-card rounded-2xl p-6 sm:p-7 reveal">
                     <div class="flex items-center justify-between mb-4">
                         <span class="px-3 py-1 rounded-full bg-crimson-50 text-crimson-700 font-mono text-xs font-bold">Phase 01 &bull; 2026</span>
@@ -491,7 +536,7 @@
                     </div>
                     <h3 class="text-xl font-bold text-charcoal-900 mb-2">Foundations &amp; Device Craft</h3>
                     <p class="text-slate-600 text-sm leading-relaxed mb-4">
-                        Built strong fundamentals in HTML, CSS, JavaScript, and Git workflows while diagnosing and repairing smartphones and laptops—developing a sharp eye for how hardware and software interact.
+                        Built strong fundamentals in HTML, CSS, JavaScript, and Git workflows while diagnosing and repairing smartphones and laptops, developing a sharp eye for how hardware and software interact.
                     </p>
                     <div class="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100">
                         <span class="text-[11px] font-mono font-semibold text-charcoal-800 bg-alabaster border border-slate-200 px-2.5 py-0.5 rounded-md">HTML/CSS/JS</span>
@@ -500,7 +545,6 @@
                     </div>
                 </div>
 
-                <!-- Phase 02 -->
                 <div class="xyz-card rounded-2xl p-6 sm:p-7 border-crimson-200 reveal">
                     <div class="flex items-center justify-between mb-4">
                         <span class="px-3 py-1 rounded-full bg-crimson-600 text-white font-mono text-xs font-bold">Phase 02 &bull; 2026</span>
@@ -517,7 +561,6 @@
                     </div>
                 </div>
 
-                <!-- Phase 03 -->
                 <div class="xyz-card rounded-2xl p-6 sm:p-7 reveal">
                     <div class="flex items-center justify-between mb-4">
                         <span class="px-3 py-1 rounded-full bg-charcoal-900 text-white font-mono text-xs font-bold">Phase 03 &bull; 2026</span>
@@ -535,7 +578,6 @@
                 </div>
             </div>
 
-            <!-- Interactive Expandable Accordion: What I Learnt in My First Year -->
             <div class="rounded-3xl bg-charcoal-900 text-white p-6 sm:p-10 shadow-2xl reveal">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-charcoal-800">
                     <div>
@@ -547,10 +589,9 @@
                     </span>
                 </div>
 
-                <div class="space-y-3.5" id="year-one-accordion">
-                    <!-- Lesson 1 (Open by default) -->
+                <div class="space-y-3.5" id="year-one-accordion" data-accordion>
                     <div class="accordion-item open rounded-2xl bg-charcoal-950/80 border border-charcoal-800 hover:border-crimson-500/50 transition-colors">
-                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 text-left">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 text-left" aria-expanded="true">
                             <div class="flex items-center gap-3.5">
                                 <span class="w-8 h-8 rounded-lg bg-crimson-600 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">01</span>
                                 <span class="font-bold text-base sm:text-lg text-white">Shipping Live Beats Local Perfectionism</span>
@@ -566,9 +607,8 @@
                         </div>
                     </div>
 
-                    <!-- Lesson 2 -->
                     <div class="accordion-item rounded-2xl bg-charcoal-950/80 border border-charcoal-800 hover:border-crimson-500/50 transition-colors">
-                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 text-left">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 text-left" aria-expanded="false">
                             <div class="flex items-center gap-3.5">
                                 <span class="w-8 h-8 rounded-lg bg-crimson-600 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">02</span>
                                 <span class="font-bold text-base sm:text-lg text-white">Resourcefulness Turns Constraints into Speed</span>
@@ -578,15 +618,14 @@
                         <div class="accordion-content">
                             <div class="accordion-inner">
                                 <p class="px-5 pb-5 pl-16 text-slate-300 text-sm leading-relaxed">
-                                    Building across mobile/PC workflows and lean hosting tiers forced me to write clean, dependency-light code that loads rapidly even on modest connections—keeping interfaces responsive without unnecessary bloat.
+                                    Building across mobile/PC workflows and lean hosting tiers forced me to write clean, dependency-light code that loads rapidly even on modest connections, keeping interfaces responsive without unnecessary bloat.
                                 </p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Lesson 3 -->
                     <div class="accordion-item rounded-2xl bg-charcoal-950/80 border border-charcoal-800 hover:border-crimson-500/50 transition-colors">
-                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 text-left">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 text-left" aria-expanded="false">
                             <div class="flex items-center gap-3.5">
                                 <span class="w-8 h-8 rounded-lg bg-crimson-600 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">03</span>
                                 <span class="font-bold text-base sm:text-lg text-white">Hardware Intuition Sharpens Software Debugging</span>
@@ -602,9 +641,8 @@
                         </div>
                     </div>
 
-                    <!-- Lesson 4 -->
                     <div class="accordion-item rounded-2xl bg-charcoal-950/80 border border-charcoal-800 hover:border-crimson-500/50 transition-colors">
-                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 text-left">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 text-left" aria-expanded="false">
                             <div class="flex items-center gap-3.5">
                                 <span class="w-8 h-8 rounded-lg bg-crimson-600 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">04</span>
                                 <span class="font-bold text-base sm:text-lg text-white">Daily Consistency Builds Entire Universes</span>
@@ -623,7 +661,7 @@
             </div>
         </section>
 
-        <!-- ==================== 5. FEATURED WORKS (FILTERABLE + INTERACTIVE MODAL) ==================== -->
+        <!-- ==================== 5. FEATURED WORKS ==================== -->
         <section id="works" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-alabaster border-y border-slate-200/80">
             <div class="max-w-6xl mx-auto">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
@@ -635,10 +673,9 @@
                         </p>
                     </div>
 
-                    <!-- Filter Tabs -->
                     <div class="flex flex-wrap gap-2" id="work-filters">
                         <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-crimson-600 text-white shadow-sm transition-all">
-                            All (4)
+                            All (6)
                         </button>
                         <button type="button" data-filter="web-ai" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-charcoal-800 hover:text-crimson-600 border border-slate-200 transition-all">
                             Web &amp; AI
@@ -646,16 +683,17 @@
                         <button type="button" data-filter="bots" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-charcoal-800 hover:text-crimson-600 border border-slate-200 transition-all">
                             Bots &amp; Automation
                         </button>
+                        <button type="button" data-filter="mobile" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-charcoal-800 hover:text-crimson-600 border border-slate-200 transition-all">
+                            Mobile Apps
+                        </button>
                         <button type="button" data-filter="creative" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-charcoal-800 hover:text-crimson-600 border border-slate-200 transition-all">
                             Creative &amp; Comics
                         </button>
                     </div>
                 </div>
 
-                <!-- 2x2 Project Cards Grid -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-7" id="projects-grid">
 
-                    <!-- Project 1: XyzSmsv -->
                     <article class="project-item xyz-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between reveal" data-category="web-ai">
                         <div>
                             <div class="flex items-center justify-between gap-4 mb-5">
@@ -692,7 +730,6 @@
                         </div>
                     </article>
 
-                    <!-- Project 2: Wukong-MD -->
                     <article class="project-item xyz-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between reveal" data-category="bots">
                         <div>
                             <div class="flex items-center justify-between gap-4 mb-5">
@@ -706,7 +743,7 @@
 
                             <h3 class="text-2xl font-black text-charcoal-900 mb-2">Wukong-MD</h3>
                             <p class="text-slate-600 text-sm leading-relaxed mb-5">
-                                Multi-device WhatsApp automation bot built with Node.js and Baileys—engineered for instant command handling, group administration, media utilities, and 24/7 automated workflows.
+                                Multi-device WhatsApp automation bot built with Node.js and Baileys, engineered for instant command handling, group administration, media utilities, and 24/7 automated workflows.
                             </p>
 
                             <div class="flex flex-wrap gap-2 mb-6">
@@ -729,7 +766,6 @@
                         </div>
                     </article>
 
-                    <!-- Project 3: XyzComics Universe -->
                     <article class="project-item xyz-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between reveal" data-category="creative">
                         <div>
                             <div class="flex items-center justify-between gap-4 mb-5">
@@ -766,12 +802,11 @@
                         </div>
                     </article>
 
-                    <!-- Project 4: Custom Gemini AI Chat App -->
                     <article class="project-item xyz-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between reveal" data-category="web-ai">
                         <div>
                             <div class="flex items-center justify-between gap-4 mb-5">
                                 <div class="w-12 h-12 rounded-2xl bg-crimson-50 border border-crimson-200 text-crimson-600 flex items-center justify-center text-xl">
-                                    <i class="fa-solid fa-sparkles"></i>
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
                                 </div>
                                 <span class="px-3 py-1 rounded-full bg-crimson-600 text-white text-xs font-mono font-semibold">
                                     AI Web Application
@@ -780,7 +815,7 @@
 
                             <h3 class="text-2xl font-black text-charcoal-900 mb-2">Custom Gemini AI Chat App</h3>
                             <p class="text-slate-600 text-sm leading-relaxed mb-5">
-                                Responsive conversational AI web client powered by the Google Gemini API—crafted with vanilla JavaScript, HTML, and CSS for rapid prompt execution, code formatting, and mobile-first ergonomics.
+                                Responsive conversational AI web client powered by the Google Gemini API, crafted with vanilla JavaScript, HTML, and CSS for rapid prompt execution, code formatting, and mobile-first ergonomics.
                             </p>
 
                             <div class="flex flex-wrap gap-2 mb-6">
@@ -803,11 +838,86 @@
                         </div>
                     </article>
 
+                    <article class="project-item xyz-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between reveal" data-category="mobile">
+                        <div>
+                            <div class="flex items-center justify-between gap-4 mb-5">
+                                <div class="w-12 h-12 rounded-2xl bg-crimson-50 border border-crimson-200 text-crimson-600 flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-note-sticky"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-charcoal-900 text-white text-xs font-mono font-semibold">
+                                    Mobile App
+                                </span>
+                            </div>
+
+                            <h3 class="text-2xl font-black text-charcoal-900 mb-2">ZixoNote</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                                Notes app for Android and iPhone with account login and cloud sync, pinned notes, checklists, reminders, app lock, export and sharing, plus built-in TXT to PDF and PDF to TXT converters.
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="px-2.5 py-1 rounded-lg bg-alabaster border border-slate-200 text-xs font-mono font-semibold text-charcoal-800">React Native</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-alabaster border border-slate-200 text-xs font-mono font-semibold text-charcoal-800">Expo</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-alabaster border border-slate-200 text-xs font-mono font-semibold text-charcoal-800">Firebase</span>
+                                
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                            <button type="button" data-project="zixonote" class="inspect-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-charcoal-900 hover:bg-crimson-600 text-white font-bold text-xs sm:text-sm transition-colors">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                <span>Inspect Details</span>
+                            </button>
+                            <a href="https://github.com/xyztech-dev" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-crimson-600 transition-colors">
+                                <i class="fa-brands fa-github text-base"></i>
+                                <span>GitHub Repo</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="project-item xyz-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between reveal" data-category="creative">
+                        <div>
+                            <div class="flex items-center justify-between gap-4 mb-5">
+                                <div class="w-12 h-12 rounded-2xl bg-crimson-50 border border-crimson-200 text-crimson-600 flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-landmark"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-crimson-600 text-white text-xs font-mono font-semibold">
+                                    Publisher Platform
+                                </span>
+                            </div>
+
+                            <h3 class="text-2xl font-black text-charcoal-900 mb-2">ZixoComics</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                                Comics publisher website that brings every universe together, with a character roster, issue reader, lore pages and an admin panel for managing photos and characters.
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="px-2.5 py-1 rounded-lg bg-alabaster border border-slate-200 text-xs font-mono font-semibold text-charcoal-800">Pantheon-X</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-alabaster border border-slate-200 text-xs font-mono font-semibold text-charcoal-800">Admin Panel</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-alabaster border border-slate-200 text-xs font-mono font-semibold text-charcoal-800">Comic Reader</span>
+                                
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                            <button type="button" data-project="zixocomics" class="inspect-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-charcoal-900 hover:bg-crimson-600 text-white font-bold text-xs sm:text-sm transition-colors">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                <span>Inspect Details</span>
+                            </button>
+                            <a href="https://github.com/xyztech-dev" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-crimson-600 transition-colors">
+                                <i class="fa-brands fa-github text-base"></i>
+                                <span>GitHub Repo</span>
+                            </a>
+                        </div>
+                    </article>
+
+
                 </div>
             </div>
         </section>
 
-        <!-- ==================== 6. SEPARATE DIVISIONS: ENGINEERING VS CREATIVE STUDIO ==================== -->
+        <!-- ==================== 6. DIVISIONS ==================== -->
         <section id="divisions" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
             <div class="text-center max-w-2xl mx-auto mb-14 reveal">
                 <span class="font-mono text-crimson-600 text-xs sm:text-sm font-bold uppercase tracking-wider">Structured Capabilities</span>
@@ -819,7 +929,6 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
-                <!-- DIVISION 01: XyzTech Digital & Hardware Engineering -->
                 <div class="xyz-card rounded-3xl p-7 sm:p-9 border-t-4 border-t-crimson-600 reveal">
                     <div class="flex items-center justify-between mb-6">
                         <div>
@@ -855,16 +964,15 @@
                         <div class="p-4 rounded-2xl bg-alabaster border border-slate-200">
                             <h4 class="font-bold text-charcoal-900 text-base flex items-center gap-2.5">
                                 <i class="fa-solid fa-mobile-screen-button text-crimson-600 text-sm"></i>
-                                Smartphone &amp; Laptop Repair
+                                Smartphone &amp; Laptop Repair and Sales
                             </h4>
                             <p class="text-slate-600 text-xs sm:text-sm mt-1.5 leading-relaxed">
-                                Hardware troubleshooting, software/firmware restoration, OS optimization, and reliable device maintenance.
+                                Hardware troubleshooting, software/firmware restoration, OS optimization, and reliable device maintenance, with phones and laptops also available for sale.
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <!-- DIVISION 02: XyzComics & Media Studio -->
                 <div class="xyz-card rounded-3xl p-7 sm:p-9 border-t-4 border-t-charcoal-900 reveal">
                     <div class="flex items-center justify-between mb-6">
                         <div>
@@ -906,19 +1014,104 @@
                                 Original hooks, verses, and melodic storytelling inspired by Nigerian street-hop and Afrobeat rhythm.
                             </p>
                         </div>
+
+                        <div class="p-4 rounded-2xl bg-alabaster border border-slate-200">
+                            <h4 class="font-bold text-charcoal-900 text-base flex items-center gap-2.5">
+                                <i class="fa-solid fa-tv text-charcoal-900 text-sm"></i>
+                                Xyz TV Media
+                            </h4>
+                            <p class="text-slate-600 text-xs sm:text-sm mt-1.5 leading-relaxed">
+                                The media brand that brings my videos, edits and original creative content together.
+                            </p>
+                        </div>
                     </div>
                 </div>
 
             </div>
         </section>
 
-        <!-- ==================== 7. INTERACTIVE WHATSAPP PROJECT ESTIMATOR & CONTACT ==================== -->
+        <!-- ==================== NEW: HOW I WORK + FAQ ==================== -->
+        <section id="process" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="font-mono text-crimson-600 text-xs sm:text-sm font-bold uppercase tracking-wider">Working Together</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-charcoal-900 mt-2">How I Work</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-3">A simple path from first message to a live, working result.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+                <div class="xyz-card rounded-2xl p-6 reveal">
+                    <span class="font-mono text-xs font-bold text-crimson-600">01</span>
+                    <h3 class="font-bold text-charcoal-900 text-lg mt-1 mb-2">Brief</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">You tell me the goal, the audience and any deadline over WhatsApp.</p>
+                </div>
+                <div class="xyz-card rounded-2xl p-6 reveal">
+                    <span class="font-mono text-xs font-bold text-crimson-600">02</span>
+                    <h3 class="font-bold text-charcoal-900 text-lg mt-1 mb-2">Scope &amp; Quote</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">I confirm what is included, the price and the timeline before any work starts.</p>
+                </div>
+                <div class="xyz-card rounded-2xl p-6 reveal">
+                    <span class="font-mono text-xs font-bold text-crimson-600">03</span>
+                    <h3 class="font-bold text-charcoal-900 text-lg mt-1 mb-2">Build &amp; Preview</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">You see working progress early, so changes are cheap and quick.</p>
+                </div>
+                <div class="xyz-card rounded-2xl p-6 reveal">
+                    <span class="font-mono text-xs font-bold text-crimson-600">04</span>
+                    <h3 class="font-bold text-charcoal-900 text-lg mt-1 mb-2">Launch &amp; Support</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">I deploy it, hand over access and stay available for fixes.</p>
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-3 reveal" data-accordion>
+                <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-charcoal-900 mb-4 text-center">Common Questions</h3>
+
+                <div class="accordion-item xyz-card rounded-2xl">
+                    <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 text-left" aria-expanded="false">
+                        <span class="font-bold text-sm sm:text-base text-charcoal-900">How long does a project usually take?</span>
+                        <i class="fa-solid fa-chevron-down accordion-chevron text-crimson-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content"><div class="accordion-inner">
+                        <p class="px-5 pb-5 text-slate-600 text-sm leading-relaxed">Small sites can take days, while apps and bots take longer. I give you a firm timeline after the brief.</p>
+                    </div></div>
+                </div>
+
+                <div class="accordion-item xyz-card rounded-2xl">
+                    <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 text-left" aria-expanded="false">
+                        <span class="font-bold text-sm sm:text-base text-charcoal-900">Do you build custom WhatsApp bots for clients?</span>
+                        <i class="fa-solid fa-chevron-down accordion-chevron text-crimson-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content"><div class="accordion-inner">
+                        <p class="px-5 pb-5 text-slate-600 text-sm leading-relaxed">Yes. Tell me the commands and workflows you need and I will scope a bot around them.</p>
+                    </div></div>
+                </div>
+
+                <div class="accordion-item xyz-card rounded-2xl">
+                    <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 text-left" aria-expanded="false">
+                        <span class="font-bold text-sm sm:text-base text-charcoal-900">How do payments work?</span>
+                        <i class="fa-solid fa-chevron-down accordion-chevron text-crimson-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content"><div class="accordion-inner">
+                        <p class="px-5 pb-5 text-slate-600 text-sm leading-relaxed">Terms are agreed in writing on WhatsApp before work begins.</p>
+                    </div></div>
+                </div>
+
+                <div class="accordion-item xyz-card rounded-2xl">
+                    <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 text-left" aria-expanded="false">
+                        <span class="font-bold text-sm sm:text-base text-charcoal-900">Can I send a phone or laptop for repair?</span>
+                        <i class="fa-solid fa-chevron-down accordion-chevron text-crimson-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content"><div class="accordion-inner">
+                        <p class="px-5 pb-5 text-slate-600 text-sm leading-relaxed">Message the fault and device model first. I will tell you if it is worth repairing and what it involves.</p>
+                    </div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. ESTIMATOR & CONTACT ==================== -->
         <section id="contact" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-alabaster border-t border-slate-200/80">
             <div class="max-w-5xl mx-auto">
                 <div class="xyz-card rounded-3xl p-7 sm:p-12 reveal">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                        
-                        <!-- Left Direct Contact Info -->
+
                         <div class="lg:col-span-5 space-y-5">
                             <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson-50 text-crimson-600 font-mono text-xs font-bold uppercase tracking-wider">
                                 Quick Project Launchpad
@@ -927,7 +1120,7 @@
                                 Let’s Build or Collaborate.
                             </h2>
                             <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                                Select a service category on the right, add a quick note, and launch a pre-formatted inquiry straight to my WhatsApp—or check out my open-source work on GitHub.
+                                Select a service category on the right, add a quick note, and launch a pre-formatted inquiry straight to my WhatsApp, or check out my open-source work on GitHub.
                             </p>
 
                             <div class="pt-2 space-y-3">
@@ -952,12 +1145,26 @@
                                         <p class="font-bold text-charcoal-900 group-hover:text-white text-sm">github.com/xyztech-dev</p>
                                     </div>
                                 </a>
+
+                                <button type="button" id="copy-number"
+                                        class="w-full flex items-center gap-3.5 p-3.5 rounded-2xl bg-alabaster hover:bg-crimson-50 border border-slate-200 hover:border-crimson-200 transition-colors text-left">
+                                    <div class="w-10 h-10 rounded-xl bg-charcoal-900 text-white flex items-center justify-center text-lg">
+                                        <i class="fa-regular fa-copy"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-mono text-slate-500">Prefer calling or saving?</p>
+                                        <p class="font-bold text-charcoal-900 text-sm">Copy phone number</p>
+                                    </div>
+                                </button>
+
+                                <p class="text-xs font-mono text-slate-500 pt-1">
+                                    Ibadan, Oyo State, Nigeria<br>Local time: <span id="local-time" class="font-bold text-charcoal-900">--:--</span>
+                                </p>
                             </div>
                         </div>
 
-                        <!-- Right Interactive WhatsApp Message Builder -->
                         <div class="lg:col-span-7 bg-alabaster rounded-2xl p-6 sm:p-7 border border-slate-200">
-                            <form id="whatsapp-builder-form" class="space-y-4">
+                            <form id="whatsapp-builder-form" class="space-y-4" novalidate>
                                 <div>
                                     <label class="block text-xs font-mono font-bold uppercase tracking-wider text-charcoal-900 mb-2">
                                         1. Choose What You Need
@@ -986,9 +1193,31 @@
                                            class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-charcoal-900 focus:outline-none focus:border-crimson-600">
                                 </div>
 
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label for="client-budget" class="block text-xs font-mono font-bold uppercase tracking-wider text-charcoal-900 mb-1.5">3. Budget</label>
+                                        <select id="client-budget" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-charcoal-900 focus:outline-none focus:border-crimson-600">
+                                            <option value="">Not sure yet</option>
+                                            <option>Under ₦50,000</option>
+                                            <option>₦50,000 to ₦150,000</option>
+                                            <option>₦150,000 to ₦500,000</option>
+                                            <option>₦500,000+</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="client-timeline" class="block text-xs font-mono font-bold uppercase tracking-wider text-charcoal-900 mb-1.5">Timeline</label>
+                                        <select id="client-timeline" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-charcoal-900 focus:outline-none focus:border-crimson-600">
+                                            <option value="">Flexible</option>
+                                            <option>As soon as possible</option>
+                                            <option>Within 2 weeks</option>
+                                            <option>Within a month</option>
+                                        </select>
+                                    </div>
+                                </div>
+
                                 <div>
                                     <label for="client-brief" class="block text-xs font-mono font-bold uppercase tracking-wider text-charcoal-900 mb-1.5">
-                                        3. Brief Project Details
+                                        4. Brief Project Details
                                     </label>
                                     <textarea id="client-brief" rows="3" placeholder="Tell me briefly what you want to build or fix..."
                                               class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-charcoal-900 focus:outline-none focus:border-crimson-600"></textarea>
@@ -1018,7 +1247,7 @@
                 </div>
                 <div>
                     <p class="font-extrabold text-white text-sm">Xyz<span class="text-crimson-500">Tech</span></p>
-                    <p class="text-xs text-slate-400">Balogun Oladimeji Azeez &bull; Nigeria</p>
+                    <p class="text-xs text-slate-400">Balogun Oladimeji Azeez &bull; Ibadan, Nigeria</p>
                 </div>
             </div>
 
@@ -1039,7 +1268,7 @@
         </div>
     </footer>
 
-    <!-- ==================== INTERACTIVE PROJECT INSPECTION MODAL ==================== -->
+    <!-- ==================== PROJECT MODAL ==================== -->
     <div id="project-modal" class="fixed inset-0 z-[70] bg-charcoal-950/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modal-panel bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 border border-slate-200 shadow-2xl relative">
             <button type="button" id="close-modal-btn" aria-label="Close Modal"
@@ -1079,7 +1308,11 @@
         </div>
     </div>
 
-    <!-- ==================== FLOATING BACK-TO-TOP BUTTON WITH SCROLL RING ==================== -->
+    <!-- Toast -->
+    <div id="toast" role="status" aria-live="polite"
+         class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] px-4 py-2.5 rounded-xl bg-charcoal-900 text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none translate-y-3 transition-all duration-300"></div>
+
+    <!-- Back to top -->
     <button type="button" id="back-to-top" aria-label="Back to Top"
             class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-charcoal-900 hover:bg-crimson-600 text-white shadow-xl flex items-center justify-center opacity-0 pointer-events-none translate-y-4 transition-all duration-300">
         <svg class="w-12 h-12 -rotate-90 absolute inset-0" viewBox="0 0 48 48">
@@ -1090,19 +1323,29 @@
         <i class="fa-solid fa-arrow-up text-sm relative z-10"></i>
     </button>
 
-    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+    <!-- ==================== JAVASCRIPT ==================== -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
 
-            /* ------------------------------------------------------------
-               1. ULTRA-SMOOTH INERTIAL EASING SCROLL FOR ANCHOR LINKS
-            ------------------------------------------------------------ */
+            /* Toast helper */
+            const toastEl = document.getElementById('toast');
+            let toastTimer;
+            function showToast(msg) {
+                if (!toastEl) return;
+                toastEl.textContent = msg;
+                toastEl.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+                }, 2200);
+            }
+
+            /* 1. Smooth anchor scrolling */
             function smoothScrollTo(targetY, duration = 850) {
                 const startY = window.pageYOffset;
                 const diff = targetY - startY;
                 let startTime = null;
 
-                // Cubic easeInOut for silky deceleration
                 function easeInOutCubic(t) {
                     return t < 0.5
                         ? 4 * t * t * t
@@ -1113,13 +1356,8 @@
                     if (!startTime) startTime = currentTime;
                     const elapsed = currentTime - startTime;
                     const progress = Math.min(elapsed / duration, 1);
-                    const eased = easeInOutCubic(progress);
-
-                    window.scrollTo(0, startY + diff * eased);
-
-                    if (elapsed < duration) {
-                        requestAnimationFrame(step);
-                    }
+                    window.scrollTo(0, startY + diff * easeInOutCubic(progress));
+                    if (elapsed < duration) requestAnimationFrame(step);
                 }
 
                 requestAnimationFrame(step);
@@ -1140,9 +1378,7 @@
                 });
             });
 
-            /* ------------------------------------------------------------
-               2. TOP PROGRESS BAR, BACK-TO-TOP RING & ACTIVE NAV HIGHLIGHT
-            ------------------------------------------------------------ */
+            /* 2. Progress bar, back-to-top ring, active nav */
             const progressBar = document.getElementById('scroll-progress-bar');
             const backToTopBtn = document.getElementById('back-to-top');
             const ringCircle = document.getElementById('progress-ring-circle');
@@ -1155,16 +1391,10 @@
                 const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
                 const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) : 0;
 
-                // Update top crimson progress bar
-                if (progressBar) {
-                    progressBar.style.width = `${scrollPercent * 100}%`;
-                }
+                if (progressBar) progressBar.style.width = `${scrollPercent * 100}%`;
 
-                // Update floating back-to-top button & SVG ring
                 if (backToTopBtn && ringCircle) {
-                    const offset = circumference - scrollPercent * circumference;
-                    ringCircle.style.strokeDashoffset = offset;
-
+                    ringCircle.style.strokeDashoffset = circumference - scrollPercent * circumference;
                     if (scrollTop > 380) {
                         backToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
                     } else {
@@ -1172,7 +1402,6 @@
                     }
                 }
 
-                // Highlight active section in navbar
                 let currentSectionId = '';
                 sections.forEach(sec => {
                     const top = sec.offsetTop - 130;
@@ -1200,31 +1429,32 @@
                 backToTopBtn.addEventListener('click', () => smoothScrollTo(0, 900));
             }
 
-            /* ------------------------------------------------------------
-               3. MOBILE MENU DRAWER
-            ------------------------------------------------------------ */
+            /* 3. Mobile menu */
             const mobileMenuBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
-            const menuIcon = document.getElementById('menu-icon');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            function setMenuIcon(isOpen) {
+                iconOpen.classList.toggle('hidden', isOpen);
+                iconClose.classList.toggle('hidden', !isOpen);
+            }
 
             if (mobileMenuBtn && mobileMenu) {
                 mobileMenuBtn.addEventListener('click', () => {
                     const isHidden = mobileMenu.classList.contains('hidden');
                     mobileMenu.classList.toggle('hidden');
-                    menuIcon.className = isHidden ? 'fa-solid fa-xmark text-lg' : 'fa-solid fa-bars text-lg';
+                    setMenuIcon(isHidden);
                 });
 
                 document.querySelectorAll('.mobile-link').forEach(link => {
                     link.addEventListener('click', () => {
                         mobileMenu.classList.add('hidden');
-                        menuIcon.className = 'fa-solid fa-bars text-lg';
+                        setMenuIcon(false);
                     });
                 });
             }
 
-            /* ------------------------------------------------------------
-               4. DYNAMIC TYPEWRITER ROLE MORPHING ANIMATION
-            ------------------------------------------------------------ */
+            /* 4. Typewriter */
             const typewriterEl = document.getElementById('typewriter-text');
             const roles = [
                 'Full-Stack Web Developer',
@@ -1243,16 +1473,15 @@
 
                 if (isDeleting) {
                     charIndex--;
-                    typewriterEl.textContent = currentRole.substring(0, charIndex);
                 } else {
                     charIndex++;
-                    typewriterEl.textContent = currentRole.substring(0, charIndex);
                 }
+                typewriterEl.textContent = currentRole.substring(0, charIndex);
 
                 let delay = isDeleting ? 42 : 78;
 
                 if (!isDeleting && charIndex === currentRole.length) {
-                    delay = 1900; // Pause when complete
+                    delay = 1900;
                     isDeleting = true;
                 } else if (isDeleting && charIndex === 0) {
                     isDeleting = false;
@@ -1264,46 +1493,64 @@
             }
             setTimeout(runTypewriter, 2000);
 
-            /* ------------------------------------------------------------
-               5. INTERACTIVE HERO COMMAND TERMINAL SIMULATOR
-            ------------------------------------------------------------ */
+            /* 5. Terminal */
             const terminalOutput = document.getElementById('terminal-output');
             const terminalForm = document.getElementById('terminal-form');
             const terminalInput = document.getElementById('terminal-input');
 
             const commandResponses = {
-                whoami: 'Balogun Oladimeji Azeez — Founder @ XyzTech. Full-Stack Dev, Bot Architect, Hardware Technician & Creator of XyzComics (Nigeria).',
-                projects: '1) XyzSmsv (Full-Stack Platform) | 2) Wukong-MD (WhatsApp Bot) | 3) XyzComics Universe (5 Original IPs) | 4) Custom Gemini AI Chat App.',
-                skills: 'Web: HTML5, CSS3, JS, Node.js, Python | Bots & AI: Baileys MD, Gemini API | Cloud: Railway, Git | Creative: Comic Scripting, Video Edits.',
-                contact: 'WhatsApp: +234 816 119 9331 | GitHub: github.com/xyztech-dev — Ready for commissions & collaborations!',
-                help: 'Available commands: whoami, projects, skills, contact, clear'
+                whoami: 'Balogun Oladimeji Azeez: Founder @ XyzTech. Full-Stack Dev, Bot Architect, Hardware Technician & Creator of XyzComics (Ibadan, Nigeria).',
+                projects: '1) XyzSmsv (Full-Stack Platform) | 2) Wukong-MD (WhatsApp Bot) | 3) XyzComics Universe (5 Original IPs) | 4) Custom Gemini AI Chat App | 5) ZixoNote (Mobile App) | 6) ZixoComics (Publisher Site).',
+                skills: 'Web: HTML5, CSS3, JS, React, Tailwind, Node.js, Python | Mobile: React Native, Expo, Firebase | Bots & AI: Baileys MD, Gemini API | Cloud: Railway, Vercel, Git | Creative: Comic Scripting, Video Edits.',
+                services: 'Web development, mobile apps, WhatsApp bots, device repair and sales, graphic design, video editing, songwriting.',
+                contact: 'WhatsApp: +234 816 119 9331 | GitHub: github.com/xyztech-dev. Ready for commissions & collaborations!',
+                help: 'Available commands: whoami, projects, skills, services, contact, time, clear'
             };
+            const cmdHistory = [];
+            let historyPos = 0;
+
+            function printResult(cmd, text, isError) {
+                const entry = document.createElement('div');
+                const prompt = document.createElement('p');
+                prompt.innerHTML = '<span class="text-crimson-500 font-bold">xyz@dev:~$</span> ';
+                const cmdSpan = document.createElement('span');
+                cmdSpan.className = 'text-white';
+                cmdSpan.textContent = cmd;
+                prompt.appendChild(cmdSpan);
+
+                const out = document.createElement('p');
+                out.className = (isError ? 'text-crimson-400' : 'text-slate-300') + ' pl-3 mt-1';
+                out.textContent = text;
+
+                entry.append(prompt, out);
+                terminalOutput.appendChild(entry);
+                terminalOutput.scrollTop = terminalOutput.scrollHeight;
+            }
 
             function executeCommand(rawCmd) {
                 const cmd = rawCmd.trim().toLowerCase();
                 if (!cmd || !terminalOutput) return;
+                cmdHistory.push(cmd);
+                historyPos = cmdHistory.length;
 
                 if (cmd === 'clear') {
                     terminalOutput.innerHTML = '<p class="text-slate-400">Console cleared. Type or click a command below:</p>';
                     return;
                 }
-
-                const entry = document.createElement('div');
-                const responseText = commandResponses[cmd] || `Command not found: "${cmd}". Try: whoami, projects, skills, contact, or clear.`;
-                const isError = !commandResponses[cmd];
-
-                entry.innerHTML = `
-                    <p><span class="text-crimson-500 font-bold">xyz@dev:~$</span> <span class="text-white">${cmd}</span></p>
-                    <p class="${isError ? 'text-crimson-400' : 'text-slate-300'} pl-3 mt-1">${responseText}</p>
-                `;
-                terminalOutput.appendChild(entry);
-                terminalOutput.scrollTop = terminalOutput.scrollHeight;
+                if (cmd === 'time') {
+                    const t = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Lagos' }).format(new Date());
+                    printResult(cmd, `Nigeria (WAT): ${t}`, false);
+                    return;
+                }
+                if (Object.prototype.hasOwnProperty.call(commandResponses, cmd)) {
+                    printResult(cmd, commandResponses[cmd], false);
+                } else {
+                    printResult(cmd, 'Command not found. Type help to see what is available.', true);
+                }
             }
 
             document.querySelectorAll('.term-chip').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    executeCommand(btn.getAttribute('data-cmd'));
-                });
+                btn.addEventListener('click', () => executeCommand(btn.getAttribute('data-cmd')));
             });
 
             if (terminalForm && terminalInput) {
@@ -1312,11 +1559,21 @@
                     executeCommand(terminalInput.value);
                     terminalInput.value = '';
                 });
+
+                terminalInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowUp' && cmdHistory.length) {
+                        e.preventDefault();
+                        historyPos = Math.max(0, historyPos - 1);
+                        terminalInput.value = cmdHistory[historyPos];
+                    } else if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        historyPos = Math.min(cmdHistory.length, historyPos + 1);
+                        terminalInput.value = cmdHistory[historyPos] || '';
+                    }
+                });
             }
 
-            /* ------------------------------------------------------------
-               6. SCROLL REVEAL & ANIMATED NUMBER COUNTERS
-            ------------------------------------------------------------ */
+            /* 6. Scroll reveal & counters */
             const revealObserver = new IntersectionObserver((entries, observer) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -1328,7 +1585,6 @@
 
             document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-            // Animated Number Counters
             let countersStarted = false;
             const statsSection = document.getElementById('stats-counter-section');
             if (statsSection) {
@@ -1350,22 +1606,26 @@
                 statsObserver.observe(statsSection);
             }
 
-            /* ------------------------------------------------------------
-               7. EXPANDABLE YEAR 1 LESSONS ACCORDION
-            ------------------------------------------------------------ */
-            const accordionItems = document.querySelectorAll('.accordion-item');
-            accordionItems.forEach(item => {
-                const trigger = item.querySelector('.accordion-trigger');
-                trigger.addEventListener('click', () => {
-                    const isOpen = item.classList.contains('open');
-                    accordionItems.forEach(i => i.classList.remove('open'));
-                    if (!isOpen) item.classList.add('open');
+            /* 7. Accordions (each group works independently) */
+            document.querySelectorAll('[data-accordion]').forEach(group => {
+                const items = group.querySelectorAll('.accordion-item');
+                items.forEach(item => {
+                    const trigger = item.querySelector('.accordion-trigger');
+                    trigger.addEventListener('click', () => {
+                        const wasOpen = item.classList.contains('open');
+                        items.forEach(i => {
+                            i.classList.remove('open');
+                            i.querySelector('.accordion-trigger').setAttribute('aria-expanded', 'false');
+                        });
+                        if (!wasOpen) {
+                            item.classList.add('open');
+                            trigger.setAttribute('aria-expanded', 'true');
+                        }
+                    });
                 });
             });
 
-            /* ------------------------------------------------------------
-               8. FEATURED WORKS FILTER TABS
-            ------------------------------------------------------------ */
+            /* 8. Works filter */
             const filterBtns = document.querySelectorAll('.filter-btn');
             const projectCards = document.querySelectorAll('.project-item');
 
@@ -1381,18 +1641,12 @@
                     const filter = btn.getAttribute('data-filter');
                     projectCards.forEach(card => {
                         const cat = card.getAttribute('data-category');
-                        if (filter === 'all' || cat === filter) {
-                            card.classList.remove('hidden-card');
-                        } else {
-                            card.classList.add('hidden-card');
-                        }
+                        card.classList.toggle('hidden-card', !(filter === 'all' || cat === filter));
                     });
                 });
             });
 
-            /* ------------------------------------------------------------
-               9. INTERACTIVE PROJECT INSPECTION MODAL
-            ------------------------------------------------------------ */
+            /* 9. Project modal */
             const projectData = {
                 xyzsmsv: {
                     badge: 'Full-Stack Web Platform',
@@ -1445,8 +1699,38 @@
                     ],
                     tags: ['Google Gemini API', 'Vanilla JavaScript', 'Prompt Engineering', 'Responsive UI'],
                     waText: 'Hello XyzTech! I saw your Custom Gemini AI Chat App and want to discuss an AI web integration.'
+                },
+                zixonote: {
+                    badge: 'Cross-Platform Mobile App',
+                    title: 'ZixoNote',
+                    desc: 'A notes app for Android and iPhone built with React Native and Expo, designed so notes follow you across devices.',
+                    features: [
+                        'Account login with Firebase cloud sync across phones',
+                        'Pinned notes, checklists, categories, colors and search',
+                        'Reminders, app lock, and export or share options',
+                        'TXT to PDF and PDF to TXT converters, changeable fonts and backgrounds'
+                    ],
+                    tags: ['React Native', 'Expo', 'Firebase', 'AsyncStorage'],
+                    waText: 'Hello XyzTech! I saw ZixoNote on your portfolio and want to discuss a mobile app.'
+                },
+                zixocomics: {
+                    badge: 'Comics Publisher Platform',
+                    title: 'ZixoComics',
+                    desc: 'A publisher-style website that presents the original universes in one place, with a roster, reader and lore pages.',
+                    features: [
+                        'Home page with featured volume, issue shelf and publisher manifesto',
+                        'Character dossiers with power stats, aliases and tactical notes',
+                        'Comic reader with issue navigation',
+                        'Admin panel to add and remove photos and characters'
+                    ],
+                    tags: ['Pantheon-X', 'Guardians of Balance', 'Crow Angel', 'The Void Ascendant'],
+                    waText: 'Hello XyzTech! I saw ZixoComics on your portfolio and want to talk about a similar site.'
                 }
             };
+
+            const projectKeys = Object.keys(projectData);
+            let activeKey = null;
+            let lastFocus = null;
 
             const modal = document.getElementById('project-modal');
             const closeModalBtn = document.getElementById('close-modal-btn');
@@ -1460,6 +1744,9 @@
             function openProjectModal(key) {
                 const data = projectData[key];
                 if (!data || !modal) return;
+
+                if (!modal.classList.contains('open')) lastFocus = document.activeElement;
+                activeKey = key;
 
                 modalBadge.textContent = data.badge;
                 modalTitle.textContent = data.title;
@@ -1480,18 +1767,18 @@
 
                 modal.classList.add('open');
                 document.body.style.overflow = 'hidden';
+                if (closeModalBtn) closeModalBtn.focus();
             }
 
             function closeProjectModal() {
                 if (!modal) return;
                 modal.classList.remove('open');
                 document.body.style.overflow = '';
+                if (lastFocus) lastFocus.focus();
             }
 
             document.querySelectorAll('.inspect-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    openProjectModal(btn.getAttribute('data-project'));
-                });
+                btn.addEventListener('click', () => openProjectModal(btn.getAttribute('data-project')));
             });
 
             if (closeModalBtn) closeModalBtn.addEventListener('click', closeProjectModal);
@@ -1501,15 +1788,54 @@
                 });
             }
             document.addEventListener('keydown', (e) => {
+                if (!modal || !modal.classList.contains('open')) return;
                 if (e.key === 'Escape') closeProjectModal();
+                if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                    const stepDir = e.key === 'ArrowRight' ? 1 : -1;
+                    const i = (projectKeys.indexOf(activeKey) + stepDir + projectKeys.length) % projectKeys.length;
+                    openProjectModal(projectKeys[i]);
+                }
             });
 
-            /* ------------------------------------------------------------
-               10. INTERACTIVE WHATSAPP PROJECT ESTIMATOR / MESSAGE BUILDER
-            ------------------------------------------------------------ */
+            /* 10. WhatsApp estimator with validation and saved draft */
             let selectedService = 'Full-Stack Web Development';
             const servicePills = document.querySelectorAll('.service-pill');
             const waBuilderForm = document.getElementById('whatsapp-builder-form');
+            const nameInput = document.getElementById('client-name');
+            const briefInput = document.getElementById('client-brief');
+            const budgetInput = document.getElementById('client-budget');
+            const timelineInput = document.getElementById('client-timeline');
+            const draftKey = 'xyz-inquiry-draft';
+
+            function saveDraft() {
+                try {
+                    localStorage.setItem(draftKey, JSON.stringify({
+                        name: nameInput.value,
+                        brief: briefInput.value,
+                        budget: budgetInput.value,
+                        timeline: timelineInput.value
+                    }));
+                } catch (err) {}
+            }
+
+            function loadDraft() {
+                try {
+                    const d = JSON.parse(localStorage.getItem(draftKey) || 'null');
+                    if (!d) return;
+                    nameInput.value = d.name || '';
+                    briefInput.value = d.brief || '';
+                    budgetInput.value = d.budget || '';
+                    timelineInput.value = d.timeline || '';
+                } catch (err) {}
+            }
+
+            if (waBuilderForm) {
+                loadDraft();
+                [nameInput, briefInput, budgetInput, timelineInput].forEach(el => {
+                    el.addEventListener('input', saveDraft);
+                    el.addEventListener('change', saveDraft);
+                });
+            }
 
             servicePills.forEach(pill => {
                 pill.addEventListener('click', () => {
@@ -1526,14 +1852,54 @@
             if (waBuilderForm) {
                 waBuilderForm.addEventListener('submit', (e) => {
                     e.preventDefault();
-                    const clientName = document.getElementById('client-name').value.trim() || 'a prospective client';
-                    const clientBrief = document.getElementById('client-brief').value.trim() || 'I would love to discuss timeline and details.';
+                    const brief = briefInput.value.trim();
+                    if (brief.length < 10) {
+                        briefInput.classList.add('border-crimson-600');
+                        briefInput.focus();
+                        showToast('Add a few more details to your brief');
+                        return;
+                    }
+                    briefInput.classList.remove('border-crimson-600');
 
-                    const message = `Hello Balogun (XyzTech)! My name is ${clientName}.\n\n*Service Needed:* ${selectedService}\n*Project Details:* ${clientBrief}`;
-                    const url = `https://wa.me/2348161199331?text=${encodeURIComponent(message)}`;
-                    window.open(url, '_blank', 'noopener,noreferrer');
+                    const name = nameInput.value.trim() || 'a prospective client';
+                    const lines = [
+                        `Hello Balogun (XyzTech)! My name is ${name}.`,
+                        '',
+                        `*Service Needed:* ${selectedService}`,
+                        `*Project Details:* ${brief}`
+                    ];
+                    if (budgetInput.value) lines.push(`*Budget:* ${budgetInput.value}`);
+                    if (timelineInput.value) lines.push(`*Timeline:* ${timelineInput.value}`);
+
+                    window.open(`https://wa.me/2348161199331?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+                    try { localStorage.removeItem(draftKey); } catch (err) {}
+                    showToast('Opening WhatsApp');
                 });
             }
+
+            /* 11. Copy phone number */
+            const copyBtn = document.getElementById('copy-number');
+            if (copyBtn) {
+                copyBtn.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText('+2348161199331');
+                        showToast('Number copied');
+                    } catch (err) {
+                        showToast('Could not copy, press and hold the number instead');
+                    }
+                });
+            }
+
+            /* 12. Nigeria local time */
+            const timeEl = document.getElementById('local-time');
+            function updateTime() {
+                if (!timeEl) return;
+                timeEl.textContent = new Intl.DateTimeFormat('en-GB', {
+                    hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Lagos'
+                }).format(new Date()) + ' WAT';
+            }
+            updateTime();
+            setInterval(updateTime, 30000);
 
         });
     </script>
